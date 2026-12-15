@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toubacko | Tourism Back Office</title>
+<meta name="description" content="Toubacko turns boutique hotels and local insiders into curated, bookable experience packages – sold directly, without portal commissions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toubacko.com/">
+<meta property="og:site_name" content="Toubacko">
+<meta property="og:title" content="Toubacko – Travel designed by local heroes">
+<meta property="og:description" content="Curated travel experiences by local heroes and boutique hotels – booked directly, without OTA price wars.">
+<meta property="og:image" content="https://toubacko.com/images/og-toubacko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://toubacko.com/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* Layout: a "string of pearls" – one thread runs from the hero package down through the page; ocean bands frame sand sections. */
+:root{
+  --ocean:#0F3D4C; --ocean-deep:#0A2A35; --terracotta:#C4532F; --sun:#F2B33D; --seaglass:#7FB7B2;
+  --sand:#F5EEE3; --paper:#FBF7F0; --ink:#1D2A33; --muted:#5B6770; --line:#E4DCCD;
+  --on-ocean:#F5EEE3; --on-ocean-muted:#B9CDD0; --accent:#C4532F; --accent-ink:#FFFFFF;
+  --card:#FFFFFF; --focus:#F2B33D;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"DM Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --step-0:1rem; --step-1:1.2rem; --step-2:1.6rem; --step-3:2.2rem; --step-4:clamp(2.2rem, 5.2vw, 3.6rem);
+  --wrap:1120px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --sand:#0E2B36; --paper:#0A2A35; --ink:#EDE6DA; --muted:#A9B8BC; --line:#21485A; --card:#123A48;
+  --accent:#E07A55; --accent-ink:#0A2A35; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --sand:#0E2B36; --paper:#0A2A35; --ink:#EDE6DA; --muted:#A9B8BC; --line:#21485A; --card:#123A48;
+  --accent:#E07A55; --accent-ink:#0A2A35; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:.92rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.band-ocean .eyebrow{color:var(--sun)}
+.lede{font-size:1rem;max-width:58ch;color:var(--muted)}
+.band-ocean .lede{color:var(--on-ocean-muted)}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--ocean-deep)}
+header.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:9;background:var(--ocean-deep);color:var(--on-ocean)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.brand img{height:30px;width:auto;filter:brightness(0) invert(1)}
+.wordmark{font-weight:700;font-size:1.6rem;letter-spacing:-.02em}
+.wordmark span{color:#6FB3E8}
+.brand small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-ocean-muted);margin-top:4px}
+nav.main{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-size:.92rem;color:var(--on-ocean-muted)}
+nav.main a:hover{color:var(--on-ocean)}
+.tools{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid rgba(245,238,227,.25);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--on-ocean-muted);font:600 .78rem var(--body);padding:6px 10px;cursor:pointer;letter-spacing:.06em}
+.lang button[aria-pressed="true"]{background:var(--on-ocean);color:var(--ocean-deep)}
+.login{font-size:.85rem;text-decoration:none;border:1px solid rgba(245,238,227,.35);border-radius:999px;padding:6px 14px}
+@media (max-width:860px){nav.main{display:none}.tools{margin-left:auto}}
+
+/* Hero */
+.band-ocean{background:var(--ocean);color:var(--on-ocean)}
+.hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:stretch;padding-block:64px 72px}
+.hero-text{min-width:0;display:flex;flex-direction:column}
+.hero h1{font-size:var(--step-3);font-weight:600;letter-spacing:-.01em;max-width:20ch}
+.hero h1 em{font-style:italic;color:var(--sun);font-weight:500}
+.hero .lede{margin-top:16px}
+.ctas{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:40px}
+.btn-sm{display:inline-flex;align-items:center;text-decoration:none;font-size:.78rem;font-weight:500;color:var(--on-ocean);border:1px solid rgba(245,238,227,.35);border-radius:999px;padding:6px 13px}
+.btn-sm:hover{border-color:var(--sun);color:var(--sun)}
+.usps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;max-width:560px}
+.usps li{display:flex;gap:10px;align-items:baseline;min-width:0;border-top:1px solid rgba(245,238,227,.18);padding-top:9px}
+.unum{font-family:var(--display);color:var(--sun);font-size:.82rem;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.usps b{display:block;font-weight:700;font-size:.88rem}
+.usps span[data-i]{display:block;font-size:.8rem;line-height:1.45;color:var(--on-ocean-muted)}
+.aud h2 em{font-style:italic;color:var(--accent);font-weight:500}
+@media (max-width:560px){.usps{grid-template-columns:1fr}}
+.globe-box{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:4px;min-width:0}
+.globe-link{display:block;border-radius:50%;margin-bottom:14px}
+.globe-link canvas{display:block;width:260px;height:260px;max-width:100%;aspect-ratio:1}
+.globe-box .eyebrow{font-size:.62rem}
+.globe-title{font-family:var(--display);font-size:.92rem;font-weight:600}
+.globe-more{color:var(--sun);font-weight:700;font-size:.78rem;text-decoration:none}
+.globe-more:hover{text-decoration:underline}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px;padding-block:40px 48px}.globe-link canvas{width:200px;height:200px}}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.95rem;padding:13px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;font-family:var(--body)}
+.btn-primary{background:var(--terracotta);color:#fff}
+.btn-primary:hover{background:#A8432A}
+.btn-ghost{border-color:rgba(245,238,227,.45);color:var(--on-ocean)}
+.btn-ghost:hover{border-color:var(--on-ocean)}
+
+/* Sections */
+section{scroll-margin-top:80px}
+.sec{padding-block:88px}
+.sec-head{display:grid;gap:14px;margin-bottom:40px}
+.sec h2{font-size:var(--step-3)}
+.bg-sand{background:var(--sand)}
+
+/* Problem */
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.side{border-radius:16px;padding:26px;min-width:0}
+.side.ota{border:1px dashed var(--line);color:var(--muted)}
+.side.story{background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(15,61,76,.35)}
+.side h3{font-family:var(--body);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.side.story h3{color:var(--accent)}
+.side ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-weight:600}
+.facts span::before{content:"✓";color:var(--accent);margin-right:8px}
+
+/* Audiences */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.duo-2{margin-top:28px}
+.route-line{font-family:var(--display);font-weight:600;color:var(--accent);font-size:1rem;line-height:1.5}
+.aud{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.aud h2{font-size:var(--step-2)}
+.aud p{color:var(--muted)}
+.aud ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.aud li{padding-left:22px;position:relative}
+.aud li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--seaglass)}
+.aud .more{margin-top:auto;font-weight:700;color:var(--accent);text-decoration:none}
+.aud .more:hover{text-decoration:underline}
+.faces{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.face{width:58px;height:58px;border-radius:50%;background:var(--seaglass);color:var(--ocean-deep);display:grid;place-items:center;font-weight:700;overflow:hidden;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.face img{width:100%;height:100%;object-fit:cover}
+.faces small{color:var(--muted);font-size:.85rem}
+
+/* Steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px;min-width:0}
+.steps li::before{content:counter(s);font-family:var(--display);font-size:2.4rem;color:var(--accent);line-height:1;display:block;margin-bottom:10px}
+.steps h3{font-size:1.25rem;margin-bottom:8px}
+.steps p{color:var(--muted)}
+
+/* Divider band (placeholder for a future section) */
+.divider{height:4.5rem}
+
+/* Investors + contact */
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.invest h2{font-size:var(--step-2);margin-block:10px 14px}
+.invest p{color:var(--muted)}
+.contact h2{font-size:var(--step-2);margin-block:10px 14px}
+.mailrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.mail{font-family:var(--display);font-size:1.15rem;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);user-select:all;overflow-wrap:anywhere}
+.copy{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 .82rem var(--body);cursor:pointer}
+.copy:hover{border-color:var(--ink)}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:500 .85rem var(--body);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ocean);border-color:var(--ocean);color:#F5EEE3}
+.c-note{color:var(--muted)}
+.c-q{margin-bottom:10px}
+.free{margin-top:18px;font-size:.95rem;color:var(--muted)}
+.free b{color:var(--accent)}
+
+footer{background:var(--ocean-deep);color:var(--on-ocean-muted);font-size:.85rem}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;padding-block:28px}
+footer a{color:var(--on-ocean)}
+
+@media (max-width:860px){
+  .contrast,.duo,.split{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .sec{padding-block:60px}
+  .aud{padding:24px}
+}
+/* Partner cards (contact section) */
+.partner-btn{font-size:.85rem;text-decoration:none;background:var(--terracotta);color:#fff;border-radius:999px;padding:7px 15px;font-weight:700}
+.partner-btn:hover{background:#A8432A}
+.aud .more-2{font-weight:700;color:var(--accent);text-decoration:none}
+.aud .more-2:hover{text-decoration:underline}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;margin:0 0 18px;box-shadow:0 10px 30px -18px rgba(15,61,76,.35)}
+.pcard h3{font-size:1.25rem;margin-bottom:8px}
+.pcard .p-teaser{margin-bottom:8px}
+.pcard .p-for{font-style:italic;color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.pcard details{border-top:1px solid var(--line);padding:8px 0}
+.pcard details:last-of-type{border-bottom:1px solid var(--line)}
+.pcard summary{cursor:pointer;font-weight:700}
+.pcard details p{color:var(--muted);margin-top:6px}
+.pcard .p-cta{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pcard .p-alt{margin-top:12px;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pcard .p-alt a{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.pcard .p-faq{font-size:.88rem;color:var(--muted);margin-top:12px}
+.pcard .p-faq a{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Toubacko">
+      <img src="/images-home/toubacko-logo.png" alt="Toubacko" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wordmark',innerHTML:'Tou<span>backo</span>'}))">
+      <small>Tourism Back Office</small>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#hotels" data-i="nav_hotels">For hotels</a>
+      <a href="#heroes" data-i="nav_heroes">Local Heroes</a>
+      <a href="#how" data-i="nav_how">How it works</a>
+      <a href="#investors" data-i="nav_inv">Investors</a>
+      <a href="#contact" data-i="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="l-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="l-pt" data-lang="pt" aria-pressed="false">PT</button>
+        <button type="button" id="l-de" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+      <a class="partner-btn" href="#partner" data-i="nav_partner">Become a partner</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band-ocean hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 data-i="hero_h1">Tourism, <em>rethought</em>.</h1>
+        <ul class="usps">
+          <li><span class="unum">#1</span><div><b data-i="u1t">Local Heroes</b><span data-i="u1d">Experiences no AI can find</span></div></li>
+          <li><span class="unum">#2</span><div><b data-i="u2t">No price war</b><span data-i="u2d">Win guests with perks</span></div></li>
+          <li><span class="unum">#3</span><div><b data-i="u3t">Connected hotels</b><span data-i="u3d">Itineraries with partner hotels</span></div></li>
+          <li><span class="unum">#4</span><div><b data-i="u4t">Upselling</b><span data-i="u4d">More revenue, longer stays</span></div></li>
+          <li><span class="unum">#5</span><div><b data-i="u5t">Embedded everywhere</b><span data-i="u5d">Website, social media, QR codes, associations</span></div></li>
+          <li><span class="unum">#6</span><div><b data-i="u6t">Direct payments</b><span data-i="u6d">No middleman: no risk, lower costs</span></div></li>
+        </ul>
+        <div class="ctas">
+          <a class="btn-sm" href="#hotels" data-i="cta_hotels">For hotels</a>
+          <a class="btn-sm" href="#heroes" data-i="cta_heroes">Local Heroes</a>
+          <a class="btn-sm" href="#groups" data-i="cta_groups">Hotel groups &amp; associations</a>
+          <a class="btn-sm" href="#tourism" data-i="cta_tourism">Tourism offices</a>
+        </div>
+      </div>
+      <div class="globe-box">
+        <a class="globe-link" href="/be-inspired/localHeroes.html" target="_blank" rel="noopener" aria-label="Open the partner globe">
+          <canvas id="globe" width="520" height="520" aria-hidden="true"></canvas>
+        </a>
+        <p class="eyebrow" data-i="g_eyebrow">See it live</p>
+        <p class="globe-title" data-i="g_h2">Meet our partners</p>
+        <a class="globe-more" href="/be-inspired/localHeroes.html" target="_blank" rel="noopener" data-i="g_more">Spin the globe →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-sand">
+    <div class="wrap duo">
+      <article class="aud" id="hotels">
+        <p class="eyebrow" data-i="h_eyebrow">For boutique hotels</p>
+        <h2 data-i="h_h2">Your hotel becomes the <em>destination</em>, not just a bed.</h2>
+        <p data-i="h_p">Your rooms plus what only you can offer – bundled into one travel experience. Play to your strengths instead of wearing yourself out in a price war.</p>
+        <ul>
+          <li data-i="h1">Direct payment, with no middleman</li>
+          <li data-i="h2">Upselling with perks and extras: make better use of your capacity (restaurant, spa and more) – guests will thank you and look less at the price</li>
+          <li data-i="h3">Any language, any currency – just as you wish</li>
+          <li data-i="h4">Ready in days, nothing to install</li>
+        </ul>
+        <a class="more" href="https://www.wine-hotel.com/" target="_blank" rel="noopener" data-i="h_more">Example: Wine Hotel →</a>
+        <a class="more-2" href="#partner-hotel" data-i="h_partner">See how it works for your hotel →</a>
+      </article>
+      <article class="aud" id="heroes">
+        <p class="eyebrow" data-i="lh_eyebrow">For Local Heroes</p>
+        <h2 data-i="lh_h2">A <em>story</em> worth travelling for.</h2>
+        <p data-i="lh_p">Do you have a talent, a gift or deep knowledge of a subject? Here is your stage – worldwide. People will travel to you and gladly pay to discover your world.</p>
+        <ul>
+          <li data-i="lh1">Chefs, winemakers, architects, guides, content creators – or any passionate character people would travel for</li>
+          <li data-i="lh2">Turn your insider knowledge into a bookable package, together with a partner hotel</li>
+          <li data-i="lh3">Payments go straight to you</li>
+        </ul>
+        <a class="more" href="/be-inspired/localHeroes.html" target="_blank" rel="noopener" data-i="lh_more">Open the globe and meet your fellow Local Heroes →</a>
+      </article>
+    </div>
+    <div class="wrap duo duo-2">
+      <article class="aud" id="groups">
+        <p class="eyebrow" data-i="g3_eyebrow">For hotel groups &amp; associations</p>
+        <h2 data-i="g3_h2">Your houses, one <em>dream journey</em>.</h2>
+        <p class="route-line" data-i="g3_route">Example journey: Lima – Cusco – Machu Picchu – Iguazu – Rio de Janeiro</p>
+        <p data-i="g3_p">Instead of isolated bookings, one seamless experience journey with a single click.</p>
+        <ul>
+          <li data-i="g3_1">A ready-made "string of pearls" instead of long research for the guest</li>
+          <li data-i="g3_2">Maximum cross-selling between your own properties</li>
+          <li data-i="g3_3">The guest stays with you from start to finish</li>
+        </ul>
+        <a class="more" href="/be-inspired/index.html?company=13&amp;inspirational=true" target="_blank" rel="noopener" data-i="g3_more">Example: Brazil Travel Insider →</a>
+      </article>
+      <article class="aud" id="tourism">
+        <p class="eyebrow" data-i="t4_eyebrow">For tourism offices</p>
+        <h2 data-i="t4_h2">Your destination, every <em>style</em>.</h2>
+        <p class="route-line" data-i="t4_route">Active – family – wellness – culinary – luxury</p>
+        <p data-i="t4_p">Present every hotel with its own packages – grouped by interests, not by price.</p>
+        <ul>
+          <li data-i="t4_1">Every segment covered, from active hotels to luxury houses</li>
+          <li data-i="t4_2">Hotels sell their strengths instead of competing</li>
+          <li data-i="t4_3">Resold by travel agencies and tour operators worldwide – just embed a code snippet</li>
+        </ul>
+        <a class="more" href="#contact" data-i="t4_more">Request a demo →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i="how_eyebrow">How it works</p>
+        <h2 data-i="how_h2">From your idea to a paid booking in three steps.</h2>
+      </div>
+      <ol class="steps">
+        <li><h3 data-i="s1h">Experience package</h3><p data-i="s1p">Focus on your strengths. We add our experience and take care of the setup.</p></li>
+        <li><h3 data-i="s2h">Marketing strategy</h3><p data-i="s2p">Together we set the strategy for upselling and reselling and decide where your package will be embedded.</p></li>
+        <li><h3 data-i="s3h">Booking</h3><p data-i="s3p">You choose: your team discusses the request with the guest first, or the guest pays directly by card. Different mark-ups can be set for resellers.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="band-ocean divider" aria-hidden="true"></div>
+
+  <section class="sec bg-sand">
+    <div class="wrap split">
+      <div class="invest" id="investors">
+        <p class="eyebrow" data-i="i_eyebrow">For investors</p>
+        <h2 data-i="i_h2">Three decades of tourism practice. Rebuilt for direct sales.</h2>
+        <p data-i="i_p">Toubacko is a Swiss technology platform based in Zurich. The software runs in several tiers, from a fully automated back office to a simple booking widget for a single hotel. We are preparing the next stage of growth and welcome a conversation.</p>
+      </div>
+      <div class="contact" id="contact">
+        <p class="eyebrow" data-i="c_eyebrow">Contact</p>
+        <h2 data-i="c_h2">Got a story worth travelling for?</h2>
+        <p class="c-note c-q" data-i="c_q">Which group do you belong to?</p>
+        <div class="groups" role="group" aria-label="Group">
+          <button type="button" class="chip" id="grp-hotel" data-k="hotel" aria-controls="pcard" data-g="Hotel" data-i="cg1">Hotel</button>
+          <button type="button" class="chip" id="grp-hero" data-k="localhero" aria-controls="pcard" data-g="Local Hero" data-i="cg2">Local Hero</button>
+          <button type="button" class="chip" id="grp-group" data-k="group" aria-controls="pcard" data-g="Hotel group / association" data-i="cg3">Hotel group / association</button>
+          <button type="button" class="chip" id="grp-tourism" data-k="tourism" aria-controls="pcard" data-g="Tourism office" data-i="cg4">Tourism office</button>
+          <button type="button" class="chip" id="grp-agency" data-k="agency" aria-controls="pcard" data-g="Travel agency / tour operator" data-i="cg5">Travel agency / tour operator</button>
+          <button type="button" class="chip" id="grp-investor" data-k="investor" aria-controls="pcard" data-g="Investor" data-i="cg6">Investor</button>
+        </div>
+        <div id="pcard" class="pcard" hidden aria-live="polite"></div>
+        <p data-i="c_p" class="c-note">Other questions? Write to us. You will get a personal reply.</p>
+        <div class="mailrow">
+          <a class="mail" id="mail" href="mailto:hello@toubacko.com">hello@toubacko.com</a>
+          <button type="button" class="copy" id="copy" data-i="copy">Copy address</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Toubacko · Tourism Back Office · Zurich</span>
+    <span class="flinks"><a href="/legal.html" data-i="imp">Legal notice</a> · <a href="/legal.html#privacy" data-i="priv">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+const T = {
+ pt: {
+  imp:"Informações legais", priv:"Privacidade",
+  cta_groups:"Grupos hoteleiros e associações", cta_tourism:"Órgãos de turismo",
+  c_q:"A qual grupo você pertence?",
+  cg1:"Hotel", cg2:"Local Hero", cg3:"Grupo hoteleiro / associação", cg4:"Órgão de turismo", cg5:"Agência de viagens / operadora", cg6:"Investidor",
+  t4_eyebrow:"Para órgãos de turismo", t4_h2:"Seu destino, todos os <em>estilos</em>.", t4_route:"Aventura – família – bem-estar – gastronomia – luxo", t4_p:"Apresente cada hotel com seus próprios pacotes – organizados por interesses, não por preço.", t4_1:"Todos os segmentos, do hotel de aventura à casa de luxo", t4_2:"Os hotéis vendem seus pontos fortes em vez de competir", t4_3:"Revenda por agências de viagem e operadoras no mundo todo – basta incorporar um código", t4_4:"Mostre aos seus membros que vocês são ativos", t4_more:"Solicitar uma demo →",
+    g3_eyebrow:"Para grupos hoteleiros e associações", g3_h2:"Suas casas, uma <em>viagem dos sonhos</em>.", g3_route:"Exemplo de roteiro: Lima – Cusco – Machu Picchu – Iguaçu – Rio de Janeiro", g3_p:"Em vez de reservas isoladas, uma viagem de experiências perfeita com um só clique.", g3_1:"Um \"colar de pérolas\" pronto, sem longas pesquisas para o hóspede", g3_2:"Máximo cross-selling entre suas próprias propriedades", g3_3:"O hóspede fica com você do início ao fim", g3_more:"Exemplo: Brazil Travel Insider →",
+    nav_hotels:"Para hotéis", nav_heroes:"Local Heroes", nav_how:"Como funciona", nav_inv:"Investidores", nav_contact:"Contato", login:"Entrar",
+  hero_eyebrow:"Para hotéis boutique e insiders locais",
+  hero_h1:"Turismo, <em>repensado</em>.", u1t:"Local Heroes", u1d:"Experiências que nenhuma IA encontra", u2t:"Sem guerra de preços", u2d:"Conquiste hóspedes com benefícios", u3t:"Hotéis conectados", u3d:"Roteiros com hotéis parceiros", u4t:"Upselling", u4d:"Mais receita, estadias mais longas", u5t:"Em qualquer lugar", u5d:"Site, redes sociais, QR codes, associações", u6t:"Pagamento direto", u6d:"Sem intermediários: sem risco, menos custos",
+  hero_p:"Pacotes de experiências curados, vendidos direto – sem portais.", ph_note:"Imagem provisória", g_eyebrow:"Veja ao vivo", g_h2:"Conheça nossos parceiros", g_more:"Gire o globo →",
+  cta_hotels:"Para hotéis", cta_heroes:"Local Heroes",
+  pkg_label:"Exemplo de pacote", pkg_title:"Três noites em Paraty",
+  pk1:"Pousada junto ao porto antigo", pk1s:"3 noites, café da manhã na varanda",
+  pk2:"Passeio de barco com um pescador local", pk2s:"Praias escondidas que só os locais conhecem",
+  pk3:"Degustação de cachaça num alambique de família", pk3s:"Com o dono, não com um guia",
+  pk4:"Jantar na mesa do chef", pk4s:"Benefício para reservas diretas",
+  pkg_price:"Um pacote · um preço · por pessoa",
+  prob_eyebrow:"Por que a Toubacko", prob_h2:"As OTAs vendem diárias. Nós vendemos histórias.",
+  prob_p:"Nos portais de reserva, seus quartos aparecem ao lado de outros quarenta, ordenados por preço. Seu chef, seu terraço ao pôr do sol e as pessoas que você conhece na cidade nunca aparecem ali. A Toubacko empacota justamente isso, num preço que ninguém consegue comparar.",
+  ota_h:"Num portal de reservas", ota1:"Uma diária, comparada linha por linha com o hotel vizinho", ota2:"15–25 % de comissão em cada reserva", ota3:"O hóspede pertence ao portal",
+  st_h:"Com a Toubacko", st1:"Uma experiência completa: hospedagem, pessoas, benefícios", st2:"Vendida nos seus próprios canais, sem comissão de portal", st3:"O hóspede reserva com você e paga direto a você",
+  f1:"Sem comissão de portal", f2:"Sem comparação de tarifas", f3:"Pagamento direto para você via Stripe",
+  h_eyebrow:"Para hotéis boutique", h_h2:"Seu hotel vira o <em>destino</em>, não apenas uma cama.",
+  h_p:"Seus quartos e aquilo que só você pode oferecer – reunidos numa experiência de viagem. Aposte nos seus pontos fortes em vez de se desgastar numa guerra de preços.",
+  h1:"Pagamento direto, sem intermediários", h2:"Upselling com benefícios e extras: aproveite melhor sua estrutura (restaurante, spa etc.) – seus hóspedes vão agradecer e olhar menos para o preço", h3:"Qualquer idioma, qualquer moeda – como você preferir", h4:"Pronto em poucos dias, nada para instalar",
+  h_more:"Exemplo: Wine Hotel →",
+  lh_eyebrow:"Para Local Heroes", lh_h2:"Uma <em>história</em> que vale a viagem.",
+  lh_p:"Você tem um talento, um dom ou conhece muito sobre um assunto? Aqui está o seu palco – no mundo inteiro. As pessoas vão viajar até você e pagar com prazer para conhecer o seu mundo.",
+  lh_faces:"Local Heroes no Brasil, na Argentina, em Chipre, na Suíça e muito mais",
+  lh1:"Chefs, enólogos, arquitetos, guias, criadores de conteúdo – ou qualquer personagem apaixonado pelo qual as pessoas viajariam", lh2:"Transforme seu conhecimento local num pacote reservável, junto com um hotel parceiro", lh3:"O pagamento vai direto para você", lh_more:"Abra o globo e conheça seus colegas Local Heroes →",
+  how_eyebrow:"Como funciona", how_h2:"Da sua ideia a uma reserva paga em três passos.",
+  s1h:"Pacote de experiências", s1p:"Concentre-se nos seus pontos fortes. Nós trazemos nossa experiência e cuidamos da configuração.",
+  s2h:"Estratégia de marketing", s2p:"Juntos definimos a estratégia de upselling e revenda e onde seu pacote será incorporado.",
+  s3h:"Reserva", s3p:"Você escolhe: sua equipe conversa antes com o hóspede sobre a solicitação, ou o hóspede paga direto com cartão. Para revendedores, é possível definir diferentes mark-ups.",
+  d_tag:"Em breve", d_h2:"Destinos inteiros, uma só viagem.",
+  d_p:"Vários hotéis boutique, uma região ou um órgão de turismo unem seus pacotes numa única viagem. Cada casa mantém seu caráter, seu idioma e seu embaixador. O hóspede monta as paradas numa linha do tempo e reserva tudo de uma vez.",
+  i_eyebrow:"Para investidores", i_h2:"Três décadas de prática no turismo. Reconstruída para a venda direta.",
+  i_p:"A Toubacko é uma plataforma de tecnologia suíça com sede em Zurique. O software funciona em vários níveis, de um back office totalmente automatizado a um simples widget de reservas para um único hotel. Estamos preparando a próxima fase de crescimento e teremos prazer em conversar.",
+  c_eyebrow:"Contato", c_h2:"Tem uma história que vale a viagem?",
+  c_p:"Escreva para nós. Você receberá uma resposta pessoal.", copy:"Copiar endereço", copied:"Copiado",
+  free:"Novos parceiros: <b>os 3 primeiros meses são grátis.</b>"
+ },
+ de: {
+  imp:"Impressum", priv:"Datenschutz",
+  cta_groups:"Hotelgruppen & Verbände", cta_tourism:"Tourismusbüros",
+  c_q:"Zu welcher Gruppe gehören Sie?",
+  cg1:"Hotel", cg2:"Local Hero", cg3:"Hotelgruppe / Verband", cg4:"Tourismusbüro", cg5:"Reiseagentur / Tour Operator", cg6:"Investor",
+  t4_eyebrow:"Für Tourismusbüros", t4_h2:"Ihre Destination, jeder <em>Stil</em>.", t4_route:"Aktiv – Familie – Wellness – Kulinarik – Luxus", t4_p:"Präsentieren Sie jedes Hotel mit eigenen Packages – sortiert nach Interessen, nicht nach Preis.", t4_1:"Alle Segmente abgedeckt, vom Aktiv- bis zum Luxushotel", t4_2:"Hotels verkaufen ihre Stärken, statt zu konkurrieren", t4_3:"Reselling durch Reiseagenturen und Tour Operators weltweit – nur ein Code-Snippet einbetten", t4_4:"Zeigen Sie Ihren Mitgliedern, dass Sie aktiv sind", t4_more:"Demo anfragen →",
+    g3_eyebrow:"Für Hotelgruppen und Verbände", g3_h2:"Ihre Häuser, eine <em>Traumreise</em>.", g3_route:"Beispiel-Reiseerlebnis: Lima – Cusco – Machu Picchu – Iguazu – Rio de Janeiro", g3_p:"Statt isolierter Buchungen eine nahtlose Erlebnisreise mit einem Klick.", g3_1:"Eine fertige „Perlenkette“ statt langer Recherche für den Gast", g3_2:"Maximales Cross-Selling zwischen Ihren eigenen Häusern", g3_3:"Der Gast bleibt von Anfang bis Ende bei Ihnen", g3_more:"Beispiel: Brazil Travel Insider →",
+    nav_hotels:"Für Hotels", nav_heroes:"Local Heroes", nav_how:"So funktioniert's", nav_inv:"Investoren", nav_contact:"Kontakt", login:"Anmelden",
+  hero_eyebrow:"Für Boutique-Hotels und lokale Insider",
+  hero_h1:"Tourismus, <em>neu gedacht</em>.", u1t:"Local Heroes", u1d:"Erlebnisse, die keine KI findet", u2t:"Kein Preiskampf", u2d:"Gäste mit Perks überzeugen", u3t:"Vernetzte Hotels", u3d:"Reiserouten mit Partnerhotels", u4t:"Upselling", u4d:"Mehr Umsatz, längere Aufenthalte", u5t:"Überall einbettbar", u5d:"Website, Social Media, QR-Codes, Verbände", u6t:"Direktzahlung", u6d:"Ohne Zwischenhändler: kein Risiko, weniger Kosten",
+  hero_p:"Kuratierte Erlebnispakete, direkt verkauft – ohne Portale.", ph_note:"Bildplatzhalter", g_eyebrow:"Live ansehen", g_h2:"Lernen Sie unsere Partner kennen", g_more:"Globus drehen →",
+  cta_hotels:"Für Hotels", cta_heroes:"Local Heroes",
+  pkg_label:"Beispielpaket", pkg_title:"Drei Nächte in Paraty",
+  pk1:"Pousada am alten Hafen", pk1s:"3 Nächte, Frühstück auf der Veranda",
+  pk2:"Bootsausflug mit einem Fischer aus dem Ort", pk2s:"Versteckte Strände, die nur Einheimische kennen",
+  pk3:"Cachaça-Degustation in einer Familienbrennerei", pk3s:"Mit dem Besitzer, nicht mit einem Reiseleiter",
+  pk4:"Abendessen am Chef's Table", pk4s:"Perk für Direktbuchungen",
+  pkg_price:"Ein Paket · ein Preis · pro Person",
+  prob_eyebrow:"Warum Toubacko", prob_h2:"OTAs verkaufen Zimmernächte. Wir verkaufen Geschichten.",
+  prob_p:"Auf Buchungsportalen stehen Ihre Zimmer neben vierzig anderen, sortiert nach Preis. Ihr Koch, Ihre Terrasse bei Sonnenuntergang und die Menschen, die Sie im Ort kennen, tauchen dort nie auf. Toubacko schnürt genau das zu einem Paket, zu einem Preis, den niemand vergleichen kann.",
+  ota_h:"Auf einem Buchungsportal", ota1:"Eine Zimmernacht, Zeile für Zeile mit dem Hotel nebenan verglichen", ota2:"15–25 % Kommission auf jede Buchung", ota3:"Der Gast gehört dem Portal",
+  st_h:"Mit Toubacko", st1:"Ein komplettes Erlebnis: Aufenthalt, Menschen, Perks", st2:"Verkauft über Ihre eigenen Kanäle, ohne Portalkommission", st3:"Der Gast bucht bei Ihnen und bezahlt Sie direkt",
+  f1:"Keine Portalkommission", f2:"Kein Preisvergleich", f3:"Zahlung direkt an Sie über Stripe",
+  h_eyebrow:"Für Boutique-Hotels", h_h2:"Ihr Hotel wird zum <em>Reiseziel</em>, nicht nur zum Bett.",
+  h_p:"Ihre Zimmer plus das, was nur Sie bieten können – gebündelt zu einem Reiseerlebnis. Setzen Sie auf Ihre Stärken, statt sich im Preiskampf aufzureiben.",
+  h1:"Direktzahlung, ohne Zwischenhändler", h2:"Upselling durch Perks und Extras: Sie nutzen Ihre Kapazitäten besser (Restaurant, Spa usw.) – Ihre Gäste danken es Ihnen und schauen weniger auf den Preis", h3:"Jede Sprache, jede Währung – ganz nach Wunsch", h4:"In wenigen Tagen startklar, nichts zu installieren",
+  h_more:"Beispiel: Wine Hotel →",
+  lh_eyebrow:"Für Local Heroes", lh_h2:"Eine <em>Geschichte</em>, für die man reist.",
+  lh_p:"Haben Sie ein Talent, eine besondere Begabung oder viel Wissen über ein Thema? Hier ist Ihre Bühne – weltweit. Menschen reisen zu Ihnen und bezahlen gern dafür, Ihre Welt kennenzulernen.",
+  lh_faces:"Local Heroes in Brasilien, Argentinien, Zypern, der Schweiz und weiteren Ländern",
+  lh1:"Köche, Winzer, Architekten, Guides, Content Creators – oder jede leidenschaftliche Persönlichkeit, für die Menschen reisen", lh2:"Machen Sie aus Ihrem Insiderwissen ein buchbares Paket, gemeinsam mit einem Partnerhotel", lh3:"Die Zahlung geht direkt an Sie", lh_more:"Globus öffnen und Ihre Kollegen kennenlernen →",
+  how_eyebrow:"So funktioniert's", how_h2:"Von Ihrer Idee zur bezahlten Buchung in drei Schritten.",
+  s1h:"Erlebnispaket", s1p:"Besinnen Sie sich auf Ihre Stärken. Wir bringen unsere Erfahrung ein und übernehmen das Setup.",
+  s2h:"Marketingstrategie", s2p:"Gemeinsam legen wir die Strategie für Upselling und Reselling fest und überlegen, wo Ihr Paket überall eingebettet wird.",
+  s3h:"Buchung", s3p:"Sie wählen: Ihr Team bespricht die Anfrage noch mit dem Gast, oder der Gast zahlt direkt per Karte. Für Reseller lassen sich verschiedene Mark-ups berechnen.",
+  d_tag:"Demnächst", d_h2:"Ganze Destinationen, eine Reise.",
+  d_p:"Mehrere Boutique-Hotels, eine Region oder ein Tourismusverband verbinden ihre Pakete zu einer Reise. Jedes Haus behält seinen eigenen Charakter, seine Sprache und seinen Markenbotschafter. Gäste legen die Stationen auf eine Timeline und buchen alles auf einmal.",
+  i_eyebrow:"Für Investoren", i_h2:"Drei Jahrzehnte Tourismuspraxis. Neu gebaut für den Direktverkauf.",
+  i_p:"Toubacko ist eine Schweizer Technologieplattform mit Sitz in Zürich. Die Software läuft in mehreren Stufen, vom vollautomatisierten Back Office bis zum einfachen Buchungs-Widget für ein einzelnes Hotel. Wir bereiten die nächste Wachstumsphase vor und freuen uns auf ein Gespräch.",
+  c_eyebrow:"Kontakt", c_h2:"Haben Sie eine Geschichte, für die man reist?",
+  c_p:"Schreiben Sie uns. Sie erhalten eine persönliche Antwort.", copy:"Adresse kopieren", copied:"Kopiert",
+  free:"Neue Partner: <b>Die ersten 3 Monate sind gratis.</b>"
+ }
+};
+Object.assign(T.pt, {nav_partner:"Seja parceiro", h_partner:"Veja como funciona para o seu hotel →", c_p:"Outras perguntas? Escreva para nós. Você receberá uma resposta pessoal."});
+Object.assign(T.de, {nav_partner:"Partner werden", h_partner:"So funktioniert es für Ihr Hotel →", c_p:"Andere Fragen? Schreiben Sie uns. Sie erhalten eine persönliche Antwort."});
+const EN = {};
+document.querySelectorAll('[data-i]').forEach(el => { EN[el.dataset.i] = el.innerHTML; });
+EN.copied = "Copied";
+T.en = EN;
+let current = 'en';
+function setLang(l){
+  if(!T[l]) l='en';
+  current = l;
+  document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const v = T[l][el.dataset.i] ?? EN[el.dataset.i];
+    if (v != null) el.innerHTML = v;
+  });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try { localStorage.setItem('tbk-lang', l); } catch(e) {}
+  try { renderCard(); } catch(e) {} /* cards are defined further down */
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let start = 'en';
+try { start = localStorage.getItem('tbk-lang') || ''; } catch(e) {}
+if (!start) { const n = (navigator.language || 'en').slice(0,2); start = (n === 'pt' || n === 'de') ? n : 'en'; }
+setLang(start);
+document.getElementById('copy').addEventListener('click', e => {
+  const btn = e.currentTarget, addr = 'hello@toubacko.com';
+  const done = () => { btn.textContent = T[current].copied || 'Copied'; setTimeout(() => btn.textContent = T[current].copy || EN.copy, 1600); };
+  if (navigator.clipboard) navigator.clipboard.writeText(addr).then(done).catch(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+});
+
+(function(){
+  const c=document.getElementById('globe'); if(!c) return;
+  const x=c.getContext('2d'), W=c.width, R=W/2-14, cx=W/2, cy=W/2;
+  const pins=[[-22.9,-43.2],[-34.6,-58.4],[-13.2,-72.5],[-42.5,-73.8],[34.9,33.6],[47.4,8.5],[46.0,4.6],[-25.3,-57.6],[-16.5,-68.1],[-34.9,-56.2]];
+  const tilt=-0.35; let rot=0.9;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function proj(lat,lon){
+    const la=lat*Math.PI/180, lo=lon*Math.PI/180+rot;
+    let X=Math.cos(la)*Math.sin(lo), Y=Math.sin(la), Z=Math.cos(la)*Math.cos(lo);
+    const y2=Y*Math.cos(tilt)-Z*Math.sin(tilt), z2=Y*Math.sin(tilt)+Z*Math.cos(tilt);
+    return [cx+X*R, cy-y2*R, z2];
+  }
+  function draw(){
+    x.clearRect(0,0,W,W);
+    const g=x.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+    g.addColorStop(0,'#2C6E7E'); g.addColorStop(1,'#0B3240');
+    x.beginPath(); x.arc(cx,cy,R,0,7); x.fillStyle=g; x.fill();
+    x.strokeStyle='rgba(127,183,178,.35)'; x.lineWidth=1; x.stroke();
+    for(let lat=-80;lat<=80;lat+=8){ for(let lon=-180;lon<180;lon+=8){
+      const [px,py,z]=proj(lat,lon); if(z<=0) continue;
+      x.fillStyle='rgba(245,238,227,'+(0.12+z*0.3)+')'; x.fillRect(px-1,py-1,2,2);
+    }}
+    pins.forEach(([la,lo])=>{ const [px,py,z]=proj(la,lo); if(z<=0) return;
+      x.beginPath(); x.arc(px,py,6+z*2,0,7); x.fillStyle='#C4532F'; x.fill();
+      x.lineWidth=2.5; x.strokeStyle='#F5EEE3'; x.stroke(); });
+  }
+  function tick(){ rot-=0.004; draw(); requestAnimationFrame(tick); }
+  draw(); if(!still) requestAnimationFrame(tick);
+})();
+
+/* ===== Partner cards: "Which group do you belong to?" =====
+   Edit texts here. Mail addresses and FAQ links are set just below. */
+const PARTNER_MAIL = 'partners@toubacko.com';
+const FOUNDER_MAIL = 'christian@toubacko.com';
+const OR_WRITE = { en: 'or write to', pt: 'ou escreva para', de: 'oder schreiben Sie an' };
+const FAQ_URL = { en: '/faq/toubacko-faq-en.pdf', pt: '/faq/toubacko-faq-pt.pdf', de: '/faq/toubacko-faq-de.pdf' };
+
+const CARDS = {
+ en: {
+  hotel: { title:'Hotel', subject:'Hotel', btn:'Introduce your hotel',
+    teaser:'Your hotel becomes the destination, not just a bed. Bundle your rooms with what only you can offer – your spa, your chef, your terrace – and sell it directly, without a price war.',
+    forwho:'For boutique hotels, charming inns and small resorts with at least 6 rooms.',
+    qa:[['What does it cost?','A one-time set-up fee (one average room rate per 20 rooms), a small monthly fee per experience package, adapted to your market (the more packages, the lower the price per package) – free for the first 3 months – and 3% on bookings made (launch offer).'],
+        ['Who gets paid?','You do, directly via Stripe. We never see card data.'],
+        ['Do I need to install anything?','No. You are online within days.']],
+    body:'Hotel name:\nWebsite:\nCity / country:\nNumber of rooms:\nContact person:\n\nWhat makes your hotel special?\n' },
+  localhero: { title:'Local Hero', subject:'Local Hero', btn:'Introduce yourself',
+    teaser:'You know the places no algorithm will ever find. Turn that knowledge into a bookable journey – together with a boutique hotel that hosts your guests.',
+    forwho:'For hosts, chefs, architects, artists and guides who work with a partner hotel of at least 6 rooms. A single yoga class or a holiday flat is not enough.',
+    qa:[['Am I a tour guide?','No – you are the host. You design the journey and bring in your own network.'],
+        ['What does it cost?','No set-up fee. 3% on bookings made (launch offer), deducted automatically.'],
+        ['Do I confirm bookings?','Yes. Every request reaches you first.']],
+    body:'Name:\nCity / country:\nWhat you do (chef, guide, architect …):\nPartner hotel (if any):\nWebsite / Instagram:\n\nYour story in a few lines:\n' },
+  group: { title:'Hotel group / association', subject:'Hotel group', btn:'Talk to us',
+    teaser:'Your properties already belong together – now your guests can travel through them in one booking. Each hotel keeps its own packages, perks and prices; your page brings them together.',
+    forwho:'For hotel chains, collections and associations.',
+    qa:[['Who manages what?','Each hotel is its own partner with its own login. The group shows them all.'],
+        ['Can guests combine several of our hotels?','Yes – that is the point: one journey, one click.'],
+        ['How do we start?','With a short call and one or two pilot hotels.']],
+    body:'Group / association:\nWebsite:\nNumber of hotels:\nRegion(s):\nContact person / role:\n' },
+  tourism: { title:'Tourism office', subject:'Tourism office', btn:'Talk to us',
+    teaser:'Give your hotels a tool, not just a listing. Every member hotel sells its own strengths; your destination page shows them all – and can help finance your work.',
+    forwho:'For destination marketing organisations and tourism boards.',
+    qa:[['Do we run the bookings?','No. Each hotel handles its own guests and payments.'],
+        ['What do we offer our members?','Their own experience packages, ready to embed anywhere.'],
+        ['How do we start?','With a pilot of a few member hotels.']],
+    body:'Organisation:\nDestination:\nNumber of member hotels:\nContact person / role:\n' },
+  agency: { title:'Travel agency / tour operator', subject:'Travel agency', btn:'Talk to us',
+    teaser:'Sell curated journeys your clients cannot find elsewhere – with your own mark-up, embedded on your own website.',
+    forwho:'For agencies and specialised tour operators.',
+    qa:[['Can I add my margin?','Yes. Every reseller sets their own mark-up; the system tracks each booking.'],
+        ['Can I build my own packages?','Yes, with the Front or Full version of the back office.'],
+        ['How do we start?','We set this up personally with you.']],
+    body:'Agency / company:\nWebsite:\nMain markets:\nContact person:\n' },
+  investor: { title:'Investor', subject:'Investor', btn:'Write to the founder', founder:true,
+    teaser:'Three decades of tourism practice, rebuilt for direct sales. Toubacko is a Swiss technology platform preparing its next stage of growth.',
+    forwho:'We would be glad to meet you for a personal conversation.', qa:[], body:'' },
+  faq:'Not sure yet? Read our <a href="{u}" target="_blank" rel="noopener">FAQ for partners</a> first.'
+ },
+ pt: {
+  hotel: { title:'Hotel', subject:'Hotel', btn:'Apresente o seu hotel',
+    teaser:'Seu hotel vira o destino, não apenas uma cama. Una seus quartos ao que só você oferece – o spa, o chef, o terraço – e venda direto, sem guerra de preços.',
+    forwho:'Para pousadas boutique, hotéis de charme e pequenos resorts com no mínimo 6 quartos.',
+    qa:[['Quanto custa?','Uma taxa de adesão única (uma diária média a cada 20 quartos), R$ 99 por mês pelo 1º pacote de experiência e R$ 49 por pacote adicional – grátis nos primeiros 3 meses – e 3% sobre as reservas realizadas (condição de lançamento).'],
+        ['Quem recebe o pagamento?','Você, direto pela Stripe. Nós nunca vemos dados de cartão.'],
+        ['Preciso instalar algo?','Não. Você fica online em poucos dias.']],
+    body:'Nome do hotel:\nSite:\nCidade / país:\nNúmero de quartos:\nPessoa de contato:\n\nO que torna o seu hotel especial?\n' },
+  localhero: { title:'Local Hero', subject:'Local Hero', btn:'Apresente-se',
+    teaser:'Você conhece lugares que nenhum algoritmo vai encontrar. Transforme esse conhecimento numa viagem reservável – junto com uma pousada boutique que hospeda os seus convidados.',
+    forwho:'Para anfitriões, chefs, arquitetos, artistas e guias que trabalham com um hotel parceiro de no mínimo 6 quartos. Uma aula de yoga ou um apartamento de temporada não bastam.',
+    qa:[['Sou guia de turismo?','Não – você é o anfitrião. Você desenha o roteiro e aciona a sua própria rede.'],
+        ['Quanto custa?','Sem taxa de adesão. 3% sobre as reservas realizadas (condição de lançamento), descontados automaticamente.'],
+        ['Eu confirmo as reservas?','Sim. Cada pedido chega primeiro para você.']],
+    body:'Nome:\nCidade / país:\nO que você faz (chef, guia, arquiteto …):\nHotel parceiro (se houver):\nSite / Instagram:\n\nSua história em poucas linhas:\n' },
+  group: { title:'Grupo hoteleiro / associação', subject:'Hotel group', btn:'Fale conosco',
+    teaser:'Seus hotéis já pertencem um ao outro – agora o hóspede pode viajar por eles numa só reserva. Cada hotel mantém os seus pacotes, mimos e preços; a sua página reúne todos.',
+    forwho:'Para redes hoteleiras, coleções e associações.',
+    qa:[['Quem gerencia o quê?','Cada hotel é um parceiro próprio, com acesso próprio. O grupo mostra todos.'],
+        ['O hóspede pode combinar vários hotéis nossos?','Sim – essa é a ideia: uma viagem, um clique.'],
+        ['Como começamos?','Com uma conversa rápida e um ou dois hotéis-piloto.']],
+    body:'Grupo / associação:\nSite:\nNúmero de hotéis:\nRegião(ões):\nPessoa de contato / cargo:\n' },
+  tourism: { title:'Órgão de turismo', subject:'Tourism office', btn:'Fale conosco',
+    teaser:'Dê aos seus hotéis uma ferramenta, não apenas um cadastro. Cada hotel associado vende os seus pontos fortes; a página do destino mostra todos – e pode ajudar a financiar o seu trabalho.',
+    forwho:'Para órgãos de turismo e convention & visitors bureaus.',
+    qa:[['Nós operamos as reservas?','Não. Cada hotel cuida dos seus hóspedes e pagamentos.'],
+        ['O que oferecemos aos associados?','Pacotes de experiência próprios, prontos para usar em qualquer site.'],
+        ['Como começamos?','Com um piloto de poucos hotéis associados.']],
+    body:'Organização:\nDestino:\nNúmero de hotéis associados:\nPessoa de contato / cargo:\n' },
+  agency: { title:'Agência de viagens / operadora', subject:'Travel agency', btn:'Fale conosco',
+    teaser:'Venda viagens com curadoria que os seus clientes não encontram em outro lugar – com a sua própria margem, integradas no seu site.',
+    forwho:'Para agências e operadoras especializadas.',
+    qa:[['Posso incluir a minha margem?','Sim. Cada revendedor define a sua; o sistema registra cada reserva.'],
+        ['Posso montar meus próprios pacotes?','Sim, com a versão Front ou Full do back office.'],
+        ['Como começamos?','Configuramos tudo pessoalmente com você.']],
+    body:'Agência / empresa:\nSite:\nPrincipais mercados:\nPessoa de contato:\n' },
+  investor: { title:'Investidor', subject:'Investor', btn:'Escreva ao fundador', founder:true,
+    teaser:'Três décadas de prática no turismo, reconstruídas para a venda direta. A Toubacko é uma plataforma de tecnologia suíça que prepara a sua próxima fase de crescimento.',
+    forwho:'Teremos prazer em conhecê-lo numa conversa pessoal.', qa:[], body:'' },
+  faq:'Ainda em dúvida? Leia primeiro as nossas <a href="{u}" target="_blank" rel="noopener">Perguntas Frequentes</a>.'
+ },
+ de: {
+  hotel: { title:'Hotel', subject:'Hotel', btn:'Stellen Sie Ihr Hotel vor',
+    teaser:'Ihr Hotel wird zum Reiseziel, nicht nur zum Bett. Verbinden Sie Ihre Zimmer mit dem, was nur Sie bieten – Spa, Küche, Terrasse – und verkaufen Sie direkt, ohne Preiskampf.',
+    forwho:'Für Boutique-Hotels, Hotels mit Charme und kleine Resorts mit mindestens 6 Zimmern.',
+    qa:[['Was kostet es?','Eine einmalige Einrichtungsgebühr (eine durchschnittliche Zimmerrate pro 20 Zimmer), 50 CHF bzw. EUR pro Monat für das erste Erlebnis-Package und 25 CHF bzw. EUR für jedes weitere – die ersten 3 Monate gratis – und 3 % auf realisierte Buchungen (Einführungsangebot).'],
+        ['Wer erhält das Geld?','Sie, direkt über Stripe. Wir sehen nie Kartendaten.'],
+        ['Muss ich etwas installieren?','Nein. Sie sind in wenigen Tagen online.']],
+    body:'Name des Hotels:\nWebsite:\nOrt / Land:\nAnzahl Zimmer:\nKontaktperson:\n\nWas macht Ihr Hotel besonders?\n' },
+  localhero: { title:'Local Hero', subject:'Local Hero', btn:'Stellen Sie sich vor',
+    teaser:'Sie kennen Orte, die kein Algorithmus je findet. Machen Sie daraus eine buchbare Reise – zusammen mit einem Boutique-Hotel, das Ihre Gäste beherbergt.',
+    forwho:'Für Gastgeber, Köche, Architektinnen, Künstler und Guides, die mit einem Partnerhotel ab 6 Zimmern arbeiten. Eine einzelne Yogastunde oder eine Ferienwohnung genügen nicht.',
+    qa:[['Bin ich Reiseleiter?','Nein – Sie sind Gastgeber. Sie gestalten die Reise und ziehen Ihr eigenes Netzwerk bei.'],
+        ['Was kostet es?','Keine Einrichtungsgebühr. 3 % auf realisierte Buchungen (Einführungsangebot), automatisch abgezogen.'],
+        ['Bestätige ich die Buchungen?','Ja. Jede Anfrage kommt zuerst zu Ihnen.']],
+    body:'Name:\nOrt / Land:\nWas Sie machen (Koch, Guide, Architektin …):\nPartnerhotel (falls vorhanden):\nWebsite / Instagram:\n\nIhre Geschichte in ein paar Zeilen:\n' },
+  group: { title:'Hotelgruppe / Verband', subject:'Hotel group', btn:'Sprechen Sie mit uns',
+    teaser:'Ihre Häuser gehören schon zusammen – jetzt kann der Gast mit einer einzigen Buchung durch sie reisen. Jedes Hotel behält seine eigenen Packages, Perks und Preise; Ihre Seite bringt sie zusammen.',
+    forwho:'Für Hotelketten, Kollektionen und Verbände.',
+    qa:[['Wer verwaltet was?','Jedes Hotel ist ein eigener Partner mit eigenem Login. Die Gruppe zeigt alle.'],
+        ['Kann der Gast mehrere unserer Hotels kombinieren?','Ja – genau darum geht es: eine Reise, ein Klick.'],
+        ['Wie fangen wir an?','Mit einem kurzen Gespräch und ein oder zwei Pilothotels.']],
+    body:'Gruppe / Verband:\nWebsite:\nAnzahl Hotels:\nRegion(en):\nKontaktperson / Funktion:\n' },
+  tourism: { title:'Tourismusbüro', subject:'Tourism office', btn:'Sprechen Sie mit uns',
+    teaser:'Geben Sie Ihren Hotels ein Werkzeug statt nur einen Eintrag. Jedes Mitgliedshotel verkauft seine Stärken; Ihre Destinationsseite zeigt alle – und kann zur Finanzierung Ihrer Arbeit beitragen.',
+    forwho:'Für Destinationsorganisationen und Tourismusbüros.',
+    qa:[['Wickeln wir die Buchungen ab?','Nein. Jedes Hotel betreut seine Gäste und Zahlungen selbst.'],
+        ['Was bieten wir unseren Mitgliedern?','Eigene Erlebnis-Packages, bereit zum Einbinden auf jeder Website.'],
+        ['Wie fangen wir an?','Mit einem Pilot aus wenigen Mitgliedshotels.']],
+    body:'Organisation:\nDestination:\nAnzahl Mitgliedshotels:\nKontaktperson / Funktion:\n' },
+  agency: { title:'Reisebüro / Reiseveranstalter', subject:'Travel agency', btn:'Sprechen Sie mit uns',
+    teaser:'Verkaufen Sie kuratierte Reisen, die Ihre Kunden nirgends sonst finden – mit Ihrer eigenen Marge, eingebunden in Ihre eigene Website.',
+    forwho:'Für Reisebüros und spezialisierte Veranstalter.',
+    qa:[['Kann ich meine Marge aufschlagen?','Ja. Jeder Wiederverkäufer legt seine eigene fest; das System erfasst jede Buchung.'],
+        ['Kann ich eigene Packages bauen?','Ja, mit der Front- oder Full-Version des Backoffice.'],
+        ['Wie fangen wir an?','Wir richten das persönlich mit Ihnen ein.']],
+    body:'Reisebüro / Firma:\nWebsite:\nHauptmärkte:\nKontaktperson:\n' },
+  investor: { title:'Investor', subject:'Investor', btn:'Schreiben Sie dem Gründer', founder:true,
+    teaser:'Drei Jahrzehnte Tourismuspraxis, neu gebaut für den Direktverkauf. Toubacko ist eine Schweizer Technologieplattform und bereitet ihre nächste Wachstumsphase vor.',
+    forwho:'Gerne lernen wir Sie in einem persönlichen Gespräch kennen.', qa:[], body:'' },
+  faq:'Noch unsicher? Lesen Sie zuerst unsere <a href="{u}" target="_blank" rel="noopener">FAQ für Partner</a>.'
+ }
+};
+
+let openCard = null;
+function esc(t){ return String(t).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+function renderCard(){
+  const box = document.getElementById('pcard');
+  if (!box) return;
+  if (!openCard) { box.hidden = true; box.innerHTML = ''; return; }
+  const L = CARDS[current] || CARDS.en, c = L[openCard] || CARDS.en[openCard];
+  const to = c.founder ? FOUNDER_MAIL : PARTNER_MAIL;
+  let href = 'mailto:' + to + '?subject=' + encodeURIComponent('Toubacko – ' + c.subject);
+  if (c.body) href += '&body=' + encodeURIComponent(c.body);
+  const qa = c.qa.map(([q,a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('');
+  const faq = c.founder ? '' : '<p class="p-faq">' + L.faq.replace('{u}', FAQ_URL[current] || FAQ_URL.en) + '</p>';
+  box.innerHTML = '<h3>' + esc(c.title) + '</h3><p class="p-teaser">' + esc(c.teaser) + '</p><p class="p-for">' + esc(c.forwho) + '</p>' + qa +
+    '<div class="p-cta"><a class="btn btn-primary" href="' + href + '">' + esc(c.btn) + '</a></div>' +
+    '<p class="p-alt">' + esc(OR_WRITE[current] || OR_WRITE.en) + ' <a href="mailto:' + to + '">' + to + '</a> <button type="button" class="copy p-copy" data-addr="' + to + '">' + esc(T[current].copy || EN.copy) + '</button></p>' + faq;
+  const cp = box.querySelector('.p-copy');
+  cp.addEventListener('click', () => {
+    const done = () => { cp.textContent = T[current].copied || 'Copied'; setTimeout(() => cp.textContent = T[current].copy || EN.copy, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(cp.dataset.addr).then(done).catch(() => {});
+  });
+  box.hidden = false;
+}
+function selectGroup(k, scroll){
+  openCard = CARDS.en[k] ? k : null;
+  document.querySelectorAll('.chip').forEach(o => o.setAttribute('aria-pressed', o.dataset.k === openCard));
+  renderCard();
+  if (scroll) document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => selectGroup(c.dataset.k, false)));
+/* Direct links: toubacko.com/#partner (group choice), #partner-hotel, #partner-localhero, #partner-group, #partner-tourism, #partner-agency, #partner-investor */
+function fromHash(){
+  const h = location.hash.replace('#','');
+  if (h === 'partner') { selectGroup(null, true); return; }
+  if (h.indexOf('partner-') === 0) selectGroup(h.slice(8), true);
+}
+window.addEventListener('hashchange', fromHash);
+fromHash();
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
