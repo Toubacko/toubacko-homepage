@@ -99,9 +99,10 @@ nav.main a:hover{color:var(--on-ocean)}
 .btn-ghost:hover{border-color:var(--on-ocean)}
 
 /* Sections */
-section{scroll-margin-top:80px}
+section,[id]{scroll-margin-top:calc(var(--hdr,69px) + 22px)}
 .sec{padding-block:56px}
-.sec-head{display:grid;gap:14px;margin-bottom:40px}
+.sec-head{display:grid;gap:14px;margin-bottom:28px}
+#how{padding-block:40px}
 .sec h2{font-size:var(--step-3)}
 .bg-sand{background:var(--sand)}
 
@@ -127,6 +128,11 @@ section{scroll-margin-top:80px}
 .aud li{padding-left:22px;position:relative}
 .aud li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--seaglass)}
 .aud .more{margin-top:auto;font-weight:700;color:var(--accent);text-decoration:none}
+.aud > a:last-child{align-self:flex-end;text-align:right;font-size:1rem}
+.aud > a.more + a:last-child{margin-top:0}
+.sem-more{align-self:flex-end;font-size:1rem}
+.aud,.contact-card{transition:box-shadow .25s,border-color .25s}
+.is-target{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent),0 14px 34px -18px rgba(196,83,47,.45)!important}
 .aud .more:hover{text-decoration:underline}
 .faces{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .face{width:58px;height:58px;border-radius:50%;background:var(--seaglass);color:var(--ocean-deep);display:grid;place-items:center;font-weight:700;overflow:hidden;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
@@ -161,6 +167,15 @@ section{scroll-margin-top:80px}
 .free{margin-top:18px;font-size:.95rem;color:var(--muted)}
 .free b{color:var(--accent)}
 
+.seminar{margin-top:28px;display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:stretch}
+.seminar .s-text{display:flex;flex-direction:column;gap:16px;min-width:0}
+.seminar .s-img{border-radius:14px;overflow:hidden;min-height:260px;background:var(--line)}
+.seminar .s-img img{width:100%;height:100%;object-fit:cover;display:block}
+.invest-row{max-width:72ch;margin-bottom:36px}
+.contact-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px;display:grid;grid-template-columns:1fr 1.3fr;gap:40px}
+.contact-card .c-left,.contact-card .c-right{min-width:0}
+.contact-card .c-right h3{font-size:var(--step-1);margin-bottom:10px}
+@media (max-width:860px){.seminar,.contact-card{grid-template-columns:1fr}.contact-card{padding:24px;gap:28px}.seminar .s-img{min-height:200px}}
 footer{background:var(--ocean-deep);color:var(--on-ocean-muted);font-size:.85rem}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;padding-block:28px}
 footer a{color:var(--on-ocean)}
@@ -202,6 +217,7 @@ footer a{color:var(--on-ocean)}
     <nav class="main" aria-label="Main">
       <a href="#hotels" data-i="nav_hotels">For hotels</a>
       <a href="#heroes" data-i="nav_heroes">Local Heroes</a>
+      <a href="#seminars" data-i="nav_sem">Seminars</a>
       <a href="#how" data-i="nav_how">How it works</a>
       <a href="#investors" data-i="nav_inv">Investors</a>
       <a href="#contact" data-i="nav_contact">Contact</a>
@@ -235,6 +251,7 @@ footer a{color:var(--on-ocean)}
           <a class="btn-sm" href="#heroes" data-i="cta_heroes">Local Heroes</a>
           <a class="btn-sm" href="#groups" data-i="cta_groups">Hotel groups &amp; associations</a>
           <a class="btn-sm" href="#tourism" data-i="cta_tourism">Tourism offices</a>
+          <a class="btn-sm" href="#seminars" data-i="cta_sem">Seminar hotels</a>
         </div>
       </div>
       <div class="globe-box">
@@ -301,6 +318,24 @@ footer a{color:var(--on-ocean)}
         <a class="more" href="#contact" data-i="t4_more">Request a demo →</a>
       </article>
     </div>
+    <div class="wrap">
+      <article class="aud seminar" id="seminars">
+        <div class="s-text">
+          <p class="eyebrow" data-i="sem_eyebrow">For seminar hotels</p>
+          <h2 data-i="sem_h2">Ready to book, <em>off the shelf</em>.</h2>
+          <p data-i="sem_p1">A seminar manager runs dozens of events a year. She won't piece together room plans, seating options and side programmes from your website – she books whoever puts everything on the table.</p>
+          <p data-i="sem_p2">Turn your meeting rooms into ready-made seminar packages: 2, 3 or 4 days, room, technology, meals, team activity – and the ideas no website has room for.</p>
+          <ul>
+            <li data-i="sem1">Everything she needs, in one link</li>
+            <li data-i="sem2">Request with one click, paid directly to you</li>
+            <li data-i="sem3">Embedded on your website, in offers and emails</li>
+            <li data-i="sem4">Your extras sell themselves: the chef's garden, the karaoke bar, the gala dinner</li>
+          </ul>
+          <a class="more sem-more" href="https://hotel.toubacko.com/#seminars" target="_blank" rel="noopener" data-i="sem_more">See three seminar packages →</a>
+        </div>
+        <div class="s-img"><img src="https://hotel.toubacko.com/seminar.jpg" alt="Seminar room with a lake view" loading="lazy" width="1000" height="667"></div>
+      </article>
+    </div>
   </section>
 
   <section class="sec" id="how">
@@ -320,29 +355,34 @@ footer a{color:var(--on-ocean)}
   <div class="band-ocean divider" aria-hidden="true"></div>
 
   <section class="sec bg-sand">
-    <div class="wrap split">
-      <div class="invest" id="investors">
+    <div class="wrap">
+      <div class="invest invest-row" id="investors">
         <p class="eyebrow" data-i="i_eyebrow">For investors</p>
         <h2 data-i="i_h2">Three decades of tourism practice. Rebuilt for direct sales.</h2>
         <p data-i="i_p">Toubacko is a Swiss technology platform based in Zurich. The software runs in several tiers, from a fully automated back office to a simple booking widget for a single hotel. We are preparing the next stage of growth and welcome a conversation.</p>
       </div>
-      <div class="contact" id="contact">
-        <p class="eyebrow" data-i="c_eyebrow">Contact</p>
-        <h2 data-i="c_h2">Got a story worth travelling for?</h2>
-        <p class="c-note c-q" data-i="c_q">Which group do you belong to?</p>
-        <div class="groups" role="group" aria-label="Group">
-          <button type="button" class="chip" id="grp-hotel" data-k="hotel" aria-controls="pcard" data-g="Hotel" data-i="cg1">Hotel</button>
-          <button type="button" class="chip" id="grp-hero" data-k="localhero" aria-controls="pcard" data-g="Local Hero" data-i="cg2">Local Hero</button>
-          <button type="button" class="chip" id="grp-group" data-k="group" aria-controls="pcard" data-g="Hotel group / association" data-i="cg3">Hotel group / association</button>
-          <button type="button" class="chip" id="grp-tourism" data-k="tourism" aria-controls="pcard" data-g="Tourism office" data-i="cg4">Tourism office</button>
-          <button type="button" class="chip" id="grp-agency" data-k="agency" aria-controls="pcard" data-g="Travel agency / tour operator" data-i="cg5">Travel agency / tour operator</button>
-          <button type="button" class="chip" id="grp-investor" data-k="investor" aria-controls="pcard" data-g="Investor" data-i="cg6">Investor</button>
+      <div class="contact contact-card" id="contact">
+        <div class="c-left">
+          <p class="eyebrow" data-i="c_eyebrow">Contact</p>
+          <h2 data-i="c_us">Contact us</h2>
+          <p data-i="c_p" class="c-note">Other questions? Write to us. You will get a personal reply.</p>
+          <div class="mailrow">
+            <a class="mail" id="mail" href="mailto:hello@toubacko.com">hello@toubacko.com</a>
+            <button type="button" class="copy" id="copy" data-i="copy">Copy address</button>
+          </div>
         </div>
-        <div id="pcard" class="pcard" hidden aria-live="polite"></div>
-        <p data-i="c_p" class="c-note">Other questions? Write to us. You will get a personal reply.</p>
-        <div class="mailrow">
-          <a class="mail" id="mail" href="mailto:hello@toubacko.com">hello@toubacko.com</a>
-          <button type="button" class="copy" id="copy" data-i="copy">Copy address</button>
+        <div class="c-right">
+          <h3 data-i="c_h2">Got a story worth travelling for?</h3>
+          <p class="c-note c-q" data-i="c_q">Which group do you belong to?</p>
+          <div class="groups" role="group" aria-label="Group">
+            <button type="button" class="chip" id="grp-hotel" data-k="hotel" aria-controls="pcard" data-g="Hotel" data-i="cg1">Hotel</button>
+            <button type="button" class="chip" id="grp-hero" data-k="localhero" aria-controls="pcard" data-g="Local Hero" data-i="cg2">Local Hero</button>
+            <button type="button" class="chip" id="grp-group" data-k="group" aria-controls="pcard" data-g="Hotel group / association" data-i="cg3">Hotel group / association</button>
+            <button type="button" class="chip" id="grp-tourism" data-k="tourism" aria-controls="pcard" data-g="Tourism office" data-i="cg4">Tourism office</button>
+            <button type="button" class="chip" id="grp-agency" data-k="agency" aria-controls="pcard" data-g="Travel agency / tour operator" data-i="cg5">Travel agency / tour operator</button>
+            <button type="button" class="chip" id="grp-investor" data-k="investor" aria-controls="pcard" data-g="Investor" data-i="cg6">Investor</button>
+          </div>
+          <div id="pcard" class="pcard" hidden aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -446,6 +486,16 @@ const T = {
  }
 };
 Object.assign(T.pt, {nav_partner:"Seja parceiro", h_partner:"Veja como funciona para o seu hotel →", c_p:"Outras perguntas? Escreva para nós. Você receberá uma resposta pessoal."});
+Object.assign(T.pt, {nav_sem:"Seminários", cta_sem:"Hotéis para seminários", sem_eyebrow:"Para hotéis com salas de eventos", sem_h2:"Pronto para reservar, <em>sem complicação</em>.",
+  sem_p1:"Uma gerente de eventos organiza dezenas de seminários por ano. Ela não vai montar plantas de salas, formatos de montagem e programação paralela a partir do seu site – ela reserva com quem coloca tudo na mesa.",
+  sem_p2:"Transforme suas salas de reunião em pacotes de seminário prontos: 2, 3 ou 4 dias, sala, tecnologia, refeições, atividade em equipe – e as ideias que nenhum site consegue mostrar.",
+  sem1:"Tudo o que ela precisa, num só link", sem2:"Solicitação com um clique, pagamento direto para você", sem3:"Integrado ao seu site, às propostas e aos e-mails", sem4:"Seus extras se vendem sozinhos: a horta do chef, o bar de karaokê, o jantar de gala",
+  sem_more:"Veja três pacotes de seminário →", c_us:"Fale conosco"});
+Object.assign(T.de, {nav_sem:"Seminare", cta_sem:"Seminarhotels", sem_eyebrow:"Für Seminarhotels", sem_h2:"Fixfertig <em>buchbar</em>.",
+  sem_p1:"Eine Seminarverantwortliche organisiert Dutzende Anlässe im Jahr. Sie setzt sich nicht Raumpläne, Bestuhlungsvarianten und Rahmenprogramme aus Ihrer Website zusammen – sie bucht dort, wo alles fixfertig auf dem Tisch liegt.",
+  sem_p2:"Machen Sie aus Ihren Seminarräumen fertige Seminar-Packages: 2, 3 oder 4 Tage, Raum, Technik, Verpflegung, Teamaktivität – und die Ideen, die auf keiner Website Platz haben.",
+  sem1:"Alles, was sie braucht, in einem Link", sem2:"Anfrage mit einem Klick, Zahlung direkt an Sie", sem3:"Eingebunden auf Ihrer Website, in Offerten und E-Mails", sem4:"Ihre Extras verkaufen sich von selbst: der Garten des Küchenchefs, die Karaoke-Bar, der Galaabend",
+  sem_more:"Drei Seminar-Packages ansehen →", c_us:"Kontakt"});
 Object.assign(T.de, {nav_partner:"Partner werden", h_partner:"So funktioniert es für Ihr Hotel →", c_p:"Andere Fragen? Schreiben Sie uns. Sie erhalten eine persönliche Antwort."});
 const EN = {};
 document.querySelectorAll('[data-i]').forEach(el => { EN[el.dataset.i] = el.innerHTML; });
@@ -666,7 +716,7 @@ function selectGroup(k, scroll){
   renderCard();
   if (scroll) document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
 }
-document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => selectGroup(c.dataset.k, false)));
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { selectGroup(c.dataset.k, true); document.querySelectorAll('.is-target').forEach(e => e.classList.remove('is-target')); document.getElementById('contact').classList.add('is-target'); }));
 /* Direct links: toubacko.com/#partner (group choice), #partner-hotel, #partner-localhero, #partner-group, #partner-tourism, #partner-agency, #partner-investor */
 function fromHash(){
   const h = location.hash.replace('#','');
@@ -675,6 +725,21 @@ function fromHash(){
 }
 window.addEventListener('hashchange', fromHash);
 fromHash();
+
+/* Highlight the box a menu/button link jumps to; stays until the next jump */
+const HL = { hotels:'hotels', heroes:'heroes', groups:'groups', tourism:'tourism', seminars:'seminars', contact:'contact', partner:'contact' };
+function setHdr(){ const t=document.querySelector('header.top'); if(t) document.documentElement.style.setProperty('--hdr', t.offsetHeight+'px'); }
+setHdr(); addEventListener('resize', setHdr);
+function markTarget(){
+  const h = location.hash.replace('#','');
+  const id = HL[h] || (h.indexOf('partner-') === 0 ? 'contact' : null);
+  if (!id) return;
+  document.querySelectorAll('.is-target').forEach(e => e.classList.remove('is-target'));
+  const el = document.getElementById(id); if (el) el.classList.add('is-target');
+}
+window.addEventListener('hashchange', markTarget);
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) setTimeout(markTarget, 0); });
+markTarget();
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
