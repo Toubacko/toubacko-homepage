@@ -128,7 +128,7 @@ section,[id]{scroll-margin-top:calc(var(--hdr,69px) + 22px)}
 .aud li{padding-left:22px;position:relative}
 .aud li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--seaglass)}
 .aud .more{margin-top:auto;font-weight:700;color:var(--accent);text-decoration:none}
-.aud > a:last-child{align-self:flex-end;text-align:right;font-size:1rem}
+.aud > a:last-child,.aud > a.more,.aud > a.more-2{align-self:flex-end;text-align:right;font-size:1rem}
 .aud > a.more + a:last-child{margin-top:0}
 .sem-more{align-self:flex-end;font-size:1rem}
 .aud,.contact-card{transition:box-shadow .25s,border-color .25s}
@@ -345,8 +345,8 @@ footer a{color:var(--on-ocean)}
         <h2 data-i="how_h2">From your idea to a paid booking in three steps.</h2>
       </div>
       <ol class="steps">
-        <li><h3 data-i="s1h">Experience package</h3><p data-i="s1p">Focus on your strengths. We add our experience and take care of the setup.</p></li>
-        <li><h3 data-i="s2h">Marketing strategy</h3><p data-i="s2p">Together we set the strategy for upselling and reselling and decide where your package will be embedded.</p></li>
+        <li><h3 data-i="s1h">Experience package</h3><p data-i="s1p">Show what only you know: the chef's garden, the hidden trail behind the house, the bar that turns into a karaoke night. Your hotel offers far more than rooms – we bundle it into one experience package and take care of the setup.</p></li>
+        <li><h3 data-i="s2h">Marketing strategy</h3><p data-i="s2p">You decide how to upsell and who may resell. The very same package then appears everywhere: on your hotel website, your association's page, resellers' and content creators' pages, as a QR code in brochures. There are no limits to your marketing ideas.</p></li>
         <li><h3 data-i="s3h">Booking</h3><p data-i="s3p">You choose: your team discusses the request with the guest first, or the guest pays directly by card. Different mark-ups can be set for resellers.</p></li>
       </ol>
     </div>
@@ -496,6 +496,10 @@ Object.assign(T.de, {nav_sem:"Seminare", cta_sem:"Seminarhotels", sem_eyebrow:"F
   sem_p2:"Machen Sie aus Ihren Seminarräumen fertige Seminar-Packages: 2, 3 oder 4 Tage, Raum, Technik, Verpflegung, Teamaktivität – und die Ideen, die auf keiner Website Platz haben.",
   sem1:"Alles, was sie braucht, in einem Link", sem2:"Anfrage mit einem Klick, Zahlung direkt an Sie", sem3:"Eingebunden auf Ihrer Website, in Offerten und E-Mails", sem4:"Ihre Extras verkaufen sich von selbst: der Garten des Küchenchefs, die Karaoke-Bar, der Galaabend",
   sem_more:"Drei Seminar-Packages ansehen →", c_us:"Kontakt"});
+Object.assign(T.pt, {s1p:"Mostre o que só você sabe: a horta do chef, a trilha escondida atrás da casa, o bar que vira noite de karaokê. Seu hotel oferece muito mais do que quartos – nós reunimos tudo num pacote de experiência e cuidamos da configuração.",
+  s2p:"Você decide como fazer upselling e quem pode revender. O mesmo pacote aparece então em toda parte: no site do seu hotel, na página da sua associação, nas páginas de revendedores e criadores de conteúdo, como QR code em folhetos. Não há limites para as suas ideias de marketing."});
+Object.assign(T.de, {s1p:"Zeigen Sie, was nur Sie wissen: den Kräutergarten des Küchenchefs, den versteckten Weg gleich hinter dem Haus, die Bar, die zur Karaoke-Nacht wird. Ihr Hotel bietet viel mehr als Zimmer – wir bündeln es zu einem Experience Package und kümmern uns um die Einrichtung.",
+  s2p:"Sie entscheiden, wie Sie Upselling betreiben und wer weiterverkaufen darf. Dasselbe Package erscheint dann überall: auf Ihrer Hotel-Website, auf der Seite Ihres Verbands, bei Wiederverkäufern und Content Creators, als QR-Code in Broschüren. Ihren Marketing-Ideen sind keine Grenzen gesetzt."});
 Object.assign(T.de, {nav_partner:"Partner werden", h_partner:"So funktioniert es für Ihr Hotel →", c_p:"Andere Fragen? Schreiben Sie uns. Sie erhalten eine persönliche Antwort."});
 const EN = {};
 document.querySelectorAll('[data-i]').forEach(el => { EN[el.dataset.i] = el.innerHTML; });
