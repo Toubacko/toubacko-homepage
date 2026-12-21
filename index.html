@@ -37,6 +37,7 @@
   --accent:#E07A55; --accent-ink:#0A2A35; color-scheme:dark}
 
 *{box-sizing:border-box}
+html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:.92rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
@@ -66,10 +67,12 @@ nav.main a:hover{color:var(--on-ocean)}
 .lang button[aria-pressed="true"]{background:var(--on-ocean);color:var(--ocean-deep)}
 .login{font-size:.85rem;text-decoration:none;border:1px solid rgba(245,238,227,.35);border-radius:999px;padding:6px 14px}
 @media (max-width:860px){nav.main{display:none}.tools{margin-left:auto}}
+@media (min-width:861px){.top .wrap{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:28px;row-gap:10px;align-items:center}.brand{grid-row:1 / 3;align-self:center}.brand img{height:44px}.brand small{font-size:.8rem;margin-top:6px}nav.main{justify-self:end;margin-left:0}.tools{justify-self:end}}
 
 /* Hero */
 .band-ocean{background:var(--ocean);color:var(--on-ocean)}
-.hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:stretch;padding-block:56px 44px}
+.band-ocean.hero{background:var(--ocean-deep)}
+.hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:stretch;padding-block:56px 32px}
 .hero-text{min-width:0;display:flex;flex-direction:column}
 .hero h1{font-size:var(--step-3);font-weight:600;letter-spacing:-.01em;max-width:20ch}
 .hero h1 em{font-style:italic;color:var(--sun);font-weight:500}
@@ -102,6 +105,7 @@ nav.main a:hover{color:var(--on-ocean)}
 section,[id]{scroll-margin-top:calc(var(--hdr,124px) + 18px)}
 section.sec[id]{scroll-margin-top:var(--hdr,124px)}
 .sec-last{min-height:calc(100vh - var(--hdr,124px))}
+.sec.sec-first{padding-top:28px}
 .sec{padding-block:56px}
 .sec-head{display:grid;gap:14px;margin-bottom:28px}
 #how{padding-block:40px}
@@ -270,7 +274,7 @@ footer a{color:var(--on-ocean)}
     </div>
   </section>
 
-  <section class="sec bg-sand">
+  <section class="sec bg-sand sec-first">
     <div class="wrap duo">
       <article class="aud" id="hotels">
         <p class="eyebrow" data-i="h_eyebrow">For boutique hotels</p>
