@@ -99,7 +99,9 @@ nav.main a:hover{color:var(--on-ocean)}
 .btn-ghost:hover{border-color:var(--on-ocean)}
 
 /* Sections */
-section,[id]{scroll-margin-top:calc(var(--hdr,69px) + 22px)}
+section,[id]{scroll-margin-top:calc(var(--hdr,124px) + 18px)}
+section.sec[id]{scroll-margin-top:var(--hdr,124px)}
+.sec-last{min-height:calc(100vh - var(--hdr,124px))}
 .sec{padding-block:56px}
 .sec-head{display:grid;gap:14px;margin-bottom:28px}
 #how{padding-block:40px}
@@ -217,6 +219,7 @@ footer a{color:var(--on-ocean)}
     <nav class="main" aria-label="Main">
       <a href="#hotels" data-i="nav_hotels">For hotels</a>
       <a href="#heroes" data-i="nav_heroes">Local Heroes</a>
+      <a href="#groups" data-i="nav_assoc">Associations</a>
       <a href="#seminars" data-i="nav_sem">Seminars</a>
       <a href="#how" data-i="nav_how">How it works</a>
       <a href="#investors" data-i="nav_inv">Investors</a>
@@ -229,6 +232,7 @@ footer a{color:var(--on-ocean)}
         <button type="button" id="l-de" data-lang="de" aria-pressed="false">DE</button>
         <button type="button" id="l-fr" data-lang="fr" aria-pressed="false">FR</button>
       </div>
+      <a class="login" href="/login/" data-i="login">Log in</a>
       <a class="partner-btn" href="#partner" data-i="nav_partner">Become a partner</a>
     </div>
   </div>
@@ -355,7 +359,7 @@ footer a{color:var(--on-ocean)}
 
   <div class="band-ocean divider" aria-hidden="true"></div>
 
-  <section class="sec bg-sand">
+  <section class="sec bg-sand sec-last">
     <div class="wrap">
       <div class="invest invest-row" id="investors">
         <p class="eyebrow" data-i="i_eyebrow">For investors</p>
@@ -503,6 +507,8 @@ Object.assign(T.de, {s1p:"Zeigen Sie, was nur Sie wissen: den Kräutergarten des
   s2p:"Sie entscheiden, wie Sie Upselling betreiben und wer weiterverkaufen darf. Dasselbe Package erscheint dann überall: auf Ihrer Hotel-Website, auf der Seite Ihres Verbands, bei Wiederverkäufern und Content Creators, als QR-Code in Broschüren. Ihren Marketing-Ideen sind keine Grenzen gesetzt."});
 Object.assign(T.de, {nav_partner:"Partner werden", h_partner:"So funktioniert es für Ihr Hotel →", c_p:"Andere Fragen? Schreiben Sie uns. Sie erhalten eine persönliche Antwort."});
 Object.assign(T, {fr: {"nav_hotels": "Hôtels", "nav_heroes": "Local Heroes", "nav_sem": "Séminaires", "nav_how": "Le principe", "nav_inv": "Investisseurs", "nav_contact": "Contact", "nav_partner": "Devenir partenaire", "hero_h1": "Le tourisme, <em>repensé</em>.", "u1t": "Local Heroes", "u1d": "Des expériences qu’aucune IA ne trouve", "u2t": "Pas de guerre des prix", "u2d": "Séduire les clients par des avantages", "u3t": "Hôtels connectés", "u3d": "Itinéraires avec des hôtels partenaires", "u4t": "Upselling", "u4d": "Plus de chiffre d’affaires, des séjours plus longs", "u5t": "Intégré partout", "u5d": "Site web, réseaux sociaux, QR codes, associations", "u6t": "Paiement direct", "u6d": "Sans intermédiaire : aucun risque, moins de frais", "cta_hotels": "Pour les hôtels", "cta_heroes": "Local Heroes", "cta_groups": "Groupes hôteliers &amp; associations", "cta_tourism": "Offices du tourisme", "cta_sem": "Hôtels de séminaire", "g_eyebrow": "En direct", "g_h2": "Découvrez nos partenaires", "g_more": "Faites tourner le globe →", "h_eyebrow": "Pour les hôtels boutique", "h_h2": "Votre hôtel devient la <em>destination</em>, pas seulement un lit.", "h_p": "Vos chambres et tout ce que vous seul pouvez offrir – réunis en une seule expérience de voyage. Misez sur vos points forts au lieu de vous épuiser dans une guerre des prix.", "h1": "Paiement direct, sans intermédiaire", "h2": "Upselling grâce aux avantages et extras : vous exploitez mieux vos capacités (restaurant, spa, etc.) – vos clients vous en remercient et regardent moins le prix", "h3": "Toutes les langues, toutes les devises – selon vos souhaits", "h4": "Prêt en quelques jours, rien à installer", "h_more": "Exemple : Wine Hotel →", "h_partner": "Voir comment ça marche pour votre hôtel →", "lh_eyebrow": "Pour les Local Heroes", "lh_h2": "Une <em>histoire</em> qui vaut le voyage.", "lh_p": "Vous avez un talent, un don ou une connaissance approfondie d’un sujet ? Voici votre scène – dans le monde entier. Les gens viendront jusqu’à vous et paieront volontiers pour découvrir votre univers.", "lh1": "Chefs, vignerons, architectes, guides, créateurs de contenu – ou toute personnalité passionnée pour qui l’on ferait le voyage", "lh2": "Transformez votre savoir d’initié en un package réservable, avec un hôtel partenaire", "lh3": "Les paiements vous parviennent directement", "lh_more": "Ouvrez le globe et rencontrez les autres Local Heroes →", "g3_eyebrow": "Pour les groupes hôteliers &amp; associations", "g3_h2": "Vos maisons, un seul <em>voyage de rêve</em>.", "g3_route": "Exemple de voyage : Lima – Cusco – Machu Picchu – Iguazú – Rio de Janeiro", "g3_p": "Au lieu de réservations isolées, un voyage d’expériences fluide, en un seul clic.", "g3_1": "Un « collier de perles » prêt à l’emploi au lieu de longues recherches pour le client", "g3_2": "Un maximum de ventes croisées entre vos propres établissements", "g3_3": "Le client reste chez vous du début à la fin", "g3_more": "Exemple : Brazil Travel Insider →", "t4_eyebrow": "Pour les offices du tourisme", "t4_h2": "Votre destination, tous les <em>styles</em>.", "t4_route": "Actif – famille – bien-être – gastronomie – luxe", "t4_p": "Présentez chaque hôtel avec ses propres packages – regroupés par centres d’intérêt, pas par prix.", "t4_1": "Tous les segments couverts, des hôtels actifs aux maisons de luxe", "t4_2": "Les hôtels vendent leurs points forts au lieu de se concurrencer", "t4_3": "Revendus par des agences de voyage et des tour-opérateurs du monde entier – il suffit d’intégrer un bout de code", "t4_more": "Demander une démo →", "sem_eyebrow": "Pour les hôtels de séminaire", "sem_h2": "Prêt à réserver, <em>clé en main</em>.", "sem_p1": "Une responsable séminaires organise des dizaines d’événements par an. Elle ne va pas reconstituer plans de salles, dispositions et programmes annexes à partir de votre site – elle réserve chez celui qui met tout sur la table.", "sem_p2": "Transformez vos salles de réunion en packages séminaire prêts à l’emploi : 2, 3 ou 4 jours, salle, technique, repas, activité d’équipe – et les idées qu’aucun site web ne peut contenir.", "sem1": "Tout ce dont elle a besoin, en un seul lien", "sem2": "Demande en un clic, paiement directement chez vous", "sem3": "Intégré à votre site, à vos offres et à vos e-mails", "sem4": "Vos extras se vendent tout seuls : le jardin du chef, le bar karaoké, le dîner de gala", "sem_more": "Voir trois packages séminaire →", "how_eyebrow": "Comment ça marche", "how_h2": "De votre idée à une réservation payée, en trois étapes.", "s1h": "Experience package", "s1p": "Montrez ce que vous seul savez : le jardin du chef, le sentier caché derrière la maison, le bar qui se transforme en soirée karaoké. Votre hôtel offre bien plus que des chambres – nous réunissons tout dans un experience package et nous occupons de la mise en place.", "s2h": "Stratégie marketing", "s2p": "Vous décidez comment faire de l’upselling et qui peut revendre. Le même package apparaît alors partout : sur le site de votre hôtel, sur la page de votre association, chez les revendeurs et les créateurs de contenu, en QR code dans les brochures. Vos idées marketing n’ont aucune limite.", "s3h": "Réservation", "s3p": "À vous de choisir : votre équipe discute d’abord de la demande avec le client, ou le client paie directement par carte. Des marges différentes peuvent être fixées pour les revendeurs.", "i_eyebrow": "Pour les investisseurs", "i_h2": "Trois décennies de pratique du tourisme. Repensées pour la vente directe.", "i_p": "Toubacko est une plateforme technologique suisse basée à Zurich. Le logiciel existe en plusieurs niveaux, d’un back-office entièrement automatisé à un simple widget de réservation pour un seul hôtel. Nous préparons la prochaine étape de croissance et serons heureux d’échanger avec vous.", "c_eyebrow": "Contact", "c_us": "Contactez-nous", "c_p": "D’autres questions ? Écrivez-nous. Vous recevrez une réponse personnelle.", "copy": "Copier l’adresse", "copied": "Copié", "c_h2": "Une histoire qui vaut le voyage ?", "c_q": "À quel groupe appartenez-vous ?", "cg1": "Hôtel", "cg2": "Local Hero", "cg3": "Groupe hôtelier / association", "cg4": "Office du tourisme", "cg5": "Agence de voyage / tour-opérateur", "cg6": "Investisseur", "imp": "Mentions légales", "priv": "Confidentialité"}});
+Object.assign(T.fr, {login:"Connexion"});
+Object.assign(T.de, {nav_assoc:"Verbände"}); Object.assign(T.pt, {nav_assoc:"Associações"}); Object.assign(T.fr, {nav_assoc:"Associations"});
 const EN = {};
 document.querySelectorAll('[data-i]').forEach(el => { EN[el.dataset.i] = el.innerHTML; });
 EN.copied = "Copied";
@@ -768,15 +774,18 @@ document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () =
 function fromHash(){
   const h = location.hash.replace('#','');
   if (h === 'partner') { selectGroup(null, true); return; }
+  if (h === 'investors') { selectGroup('investor', false); return; }
   if (h.indexOf('partner-') === 0) selectGroup(h.slice(8), true);
 }
 window.addEventListener('hashchange', fromHash);
 fromHash();
 
 /* Highlight the box a menu/button link jumps to; stays until the next jump */
-const HL = { hotels:'hotels', heroes:'heroes', groups:'groups', tourism:'tourism', seminars:'seminars', contact:'contact', partner:'contact' };
+const HL = { hotels:'hotels', heroes:'heroes', groups:'groups', tourism:'tourism', seminars:'seminars', contact:'contact', partner:'contact', investors:'contact' };
 function setHdr(){ const t=document.querySelector('header.top'); if(t) document.documentElement.style.setProperty('--hdr', t.offsetHeight+'px'); }
-setHdr(); addEventListener('resize', setHdr);
+setHdr(); addEventListener('resize', setHdr); addEventListener('load', setHdr);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHdr);
+if (window.ResizeObserver) { const _t=document.querySelector('header.top'); if (_t) new ResizeObserver(setHdr).observe(_t); }
 function markTarget(){
   const h = location.hash.replace('#','');
   const id = HL[h] || (h.indexOf('partner-') === 0 ? 'contact' : null);
@@ -785,7 +794,7 @@ function markTarget(){
   const el = document.getElementById(id); if (el) el.classList.add('is-target');
 }
 window.addEventListener('hashchange', markTarget);
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) setTimeout(markTarget, 0); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { setTimeout(markTarget, 0); if (location.hash === '#investors') selectGroup('investor', false); } });
 markTarget();
 
 document.getElementById('yr').textContent = new Date().getFullYear();
